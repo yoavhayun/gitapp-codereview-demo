@@ -14,3 +14,8 @@ test("format shows hours and two-digit minutes", () => assert.equal(format(65), 
 test("sum adds durations", () => assert.equal(sum([10, 20]), 30))
 test("open keeps the tasks not done", () => assert.deepEqual(open(tasks).map(t => t.title), ["write", "ship"]))
 test("remaining adds the estimates of open tasks", () => assert.equal(remaining(tasks), 75))
+
+test("reminder says how long the open tasks take", async () => {
+  const { reminder } = await import("../src/reminders.ts")
+  assert.match(reminder(tasks), /1h 15m of work left/)
+})
