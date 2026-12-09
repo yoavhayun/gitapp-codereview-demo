@@ -15,5 +15,5 @@ export function sum(durations: readonly number[]): number {
 
 /** The mean of `durations`, in whole minutes. */
 export function average(durations: readonly number[]): number {
-  return sum(durations) / durations.length
+  return Math.round(sum(durations) / durations.length)
 }

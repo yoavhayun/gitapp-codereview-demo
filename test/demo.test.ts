@@ -16,5 +16,11 @@ test("open keeps the tasks not done", () => assert.deepEqual(open(tasks).map(t =
 test("remaining adds the estimates of open tasks", () => assert.equal(remaining(tasks), 75))
 
 test("longestFirst orders open tasks by estimate, longest first", () => {
-  assert.deepEqual(longestFirst(tasks).map(t => t.title), ["write", "ship"])
+  const mixed: Task[] = [
+    { title: "a", estimate: 10, done: false },
+    { title: "b", estimate: 40, done: false },
+    { title: "c", estimate: 99, done: true },
+    { title: "d", estimate: 25, done: false },
+  ]
+  assert.deepEqual(longestFirst(mixed).map(t => t.title), ["b", "d", "a"])
 })
