@@ -12,3 +12,8 @@ export function open(tasks: readonly Task[]): Task[] {
 export function remaining(tasks: readonly Task[]): number {
   return sum(open(tasks).map(task => task.estimate))
 }
+
+/** The tasks not done yet, the longest estimate first; equal estimates keep their order. */
+export function longestFirst(tasks: readonly Task[]): Task[] {
+  return [...open(tasks)].sort((a, b) => b.estimate - a.estimate)
+}
