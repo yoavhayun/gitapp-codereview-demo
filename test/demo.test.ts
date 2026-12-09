@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { format, sum } from "../src/duration.ts"
-import { open, remaining, type Task } from "../src/tasks.ts"
+import { longestFirst, open, remaining, type Task } from "../src/tasks.ts"
 
 const tasks: Task[] = [
   { title: "write", estimate: 50, done: false },
@@ -15,7 +15,6 @@ test("sum adds durations", () => assert.equal(sum([10, 20]), 30))
 test("open keeps the tasks not done", () => assert.deepEqual(open(tasks).map(t => t.title), ["write", "ship"]))
 test("remaining adds the estimates of open tasks", () => assert.equal(remaining(tasks), 75))
 
-test("longestFirst orders open tasks by estimate, longest first", async () => {
-  const { longestFirst } = await import("../src/tasks.ts")
+test("longestFirst orders open tasks by estimate, longest first", () => {
   assert.deepEqual(longestFirst(tasks).map(t => t.title), ["write", "ship"])
 })

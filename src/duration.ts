@@ -12,3 +12,8 @@ export function format(minutes: number): string {
 export function sum(durations: readonly number[]): number {
   return durations.reduce((total, minutes) => total + minutes, 0)
 }
+
+/** The mean of `durations`, in whole minutes. */
+export function average(durations: readonly number[]): number {
+  return sum(durations) / durations.length
+}
