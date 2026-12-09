@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { format, sum } from "../src/duration.ts"
+import { average, format, sum } from "../src/duration.ts"
 import { longestFirst, open, remaining, type Task } from "../src/tasks.ts"
 
 const tasks: Task[] = [
@@ -24,3 +24,5 @@ test("longestFirst orders open tasks by estimate, longest first", () => {
   ]
   assert.deepEqual(longestFirst(mixed).map(t => t.title), ["b", "d", "a"])
 })
+
+test("average rounds to whole minutes", () => assert.equal(average([10, 25]), 18))
