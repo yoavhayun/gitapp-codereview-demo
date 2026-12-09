@@ -8,10 +8,6 @@ export function format(minutes: number): string {
   return `${hours}h ${String(rest).padStart(2, "0")}m`
 }
 
-/** The sum of `durations`, in minutes. */
-export function sum(durations: readonly number[]): number {
-  return durations.reduce((total, minutes) => total + minutes, 0)
-}
 
 /** The minutes that `text` says, as `format` writes them, such as "1h 05m" or "45m". */
 export function parse(text: string): number {

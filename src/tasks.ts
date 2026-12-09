@@ -1,5 +1,4 @@
 // A to-do list: tasks, each with an estimate in minutes.
-import { sum } from "./duration.ts"
 
 export type Task = { readonly title: string; readonly estimate: number; readonly done: boolean }
 
@@ -10,5 +9,5 @@ export function open(tasks: readonly Task[]): Task[] {
 
 /** The minutes the tasks not done yet are estimated to take. */
 export function remaining(tasks: readonly Task[]): number {
-  return sum(open(tasks).map(task => task.estimate))
+  return open(tasks).reduce((total, task) => total + task.estimate, 0)
 }
