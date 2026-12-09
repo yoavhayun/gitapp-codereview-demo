@@ -14,3 +14,8 @@ test("format shows hours and two-digit minutes", () => assert.equal(format(65), 
 test("sum adds durations", () => assert.equal(sum([10, 20]), 30))
 test("open keeps the tasks not done", () => assert.deepEqual(open(tasks).map(t => t.title), ["write", "ship"]))
 test("remaining adds the estimates of open tasks", () => assert.equal(remaining(tasks), 75))
+
+test("longestFirst orders open tasks by estimate, longest first", async () => {
+  const { longestFirst } = await import("../src/tasks.ts")
+  assert.deepEqual(longestFirst(tasks).map(t => t.title), ["write", "ship"])
+})
