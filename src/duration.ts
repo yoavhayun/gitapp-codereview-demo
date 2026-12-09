@@ -12,3 +12,10 @@ export function format(minutes: number): string {
 export function sum(durations: readonly number[]): number {
   return durations.reduce((total, minutes) => total + minutes, 0)
 }
+
+/** The minutes that `text` says, as `format` writes them, such as "1h 05m" or "45m". */
+export function parse(text: string): number {
+  const match = /^(?:(\d+)h )?(\d+)m$/.exec(text)
+  if (match === null) throw new Error(`not a duration: ${text}`)
+  return Number(match[1] ?? 0) * 60 + Number(match[2])
+}
